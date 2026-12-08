@@ -10,10 +10,9 @@ Dadibom’s handwired RP2040 split keyboard. Custom 5×10 matrix layout.
 
 ```sh
 qmk compile -kb handwired/parabola -km dadibom
-qmk compile -kb handwired/parabola -km dadibom_experimental
 ```
 
-Use `dadibom` first (original layout and 200 ms tapping term with modern USB core and split watchdog). `dadibom_experimental` enables Chordal Hold, Permissive Hold, Flow Tap (mod-taps only), Layer Lock, and Repeat keys. Layer Lock is at the top-left key on momentary layers, Repeat/Alternate Repeat are the seventh/eighth positions of the base top row if physically wired. Speculative Hold remains commented out for separate testing.
+Use `dadibom` for the original typing layout and 200 ms tapping term with the modern USB core and split watchdog. The standard gaming layer remains available; the Game Boy emulator layer has been removed.
 
 ## Flash
 
@@ -21,4 +20,4 @@ Save your previous working UF2. Unplug USB power before disconnecting split comm
 
 ## Compatibility
 
-JP_ZKHK is the modern Japanese-layout alias for the historical KC_ZKHK spelling (KC_GRV HID usage). Old mouse and RGB aliases were replaced with current spellings; RGB remains disabled as in the original. The original QMK mod-tap ignore-interrupt behavior is now the default. The original gaming layers, clipboard shortcuts, layer tap dances, caps-word override and mouse settings are retained.
+JP_ZKHK is the modern Japanese-layout alias for the historical KC_ZKHK spelling (KC_GRV HID usage). Old mouse and RGB aliases were replaced with current spellings; RGB remains disabled as in the original. The original QMK mod-tap ignore-interrupt behavior is now the default. The original standard gaming layer, clipboard shortcuts, layer tap dances, caps-word override and mouse settings are retained.

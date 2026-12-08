@@ -15,10 +15,6 @@ jobs:
   build:
     runs-on: ubuntu-latest
     container: qmkfm/qmk_cli
-    strategy:
-      fail-fast: false
-      matrix:
-        keymap: [dadibom, dadibom_experimental]
     steps:
       - uses: actions/checkout@v4
         with:
@@ -30,9 +26,9 @@ jobs:
       - name: Validate keyboard
         run: qmk lint -kb handwired/parabola
       - name: Compile firmware
-        run: qmk compile -kb handwired/parabola -km ${{ matrix.keymap }}
+        run: qmk compile -kb handwired/parabola -km dadibom
       - uses: actions/upload-artifact@v4
         with:
-          name: parabola-${{ matrix.keymap }}
-          path: handwired_parabola_${{ matrix.keymap }}.uf2
+          name: parabola-dadibom
+          path: handwired_parabola_dadibom.uf2
           if-no-files-found: error
