@@ -1,0 +1,38 @@
+name: Build Parabola
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'keyboards/handwired/parabola/**'
+      - '.github/workflows/build-parabola.yml'
+  pull_request:
+    paths:
+      - 'keyboards/handwired/parabola/**'
+      - '.github/workflows/build-parabola.yml'
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: qmkfm/qmk_cli
+    strategy:
+      fail-fast: false
+      matrix:
+        keymap: [dadibom, dadibom_experimental]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - name: Prepare dependencies
+        run: |
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          python3 -m pip install -r requirements.txt
+      - name: Validate keyboard
+        run: qmk lint -kb handwired/parabola
+      - name: Compile firmware
+        run: qmk compile -kb handwired/parabola -km ${{ matrix.keymap }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parabola-${{ matrix.keymap }}
+          path: handwired_parabola_${{ matrix.keymap }}.uf2
+          if-no-files-found: error
